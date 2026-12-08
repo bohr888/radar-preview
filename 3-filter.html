@@ -20,6 +20,13 @@
   --blue: #6ea8fe;
   --radius: 10px;
 }
+/* Print: the entry's screenshots are taken from a print-to-PDF, so print
+   landscape and tighten the table just enough for every column to fit. */
+@page { size: Letter landscape; margin: 0.4in; }
+@media print {
+  body { font-size: 14px; }
+  th, td { padding: 7px 8px; }
+}
 * { box-sizing: border-box; }
 body {
   margin: 0;
