@@ -22,10 +22,13 @@
 }
 /* Print: the entry's screenshots are taken from a print-to-PDF, so print
    landscape and tighten the table just enough for every column to fit. */
-@page { size: Letter landscape; margin: 0.4in; }
+@page { size: Letter landscape; margin: 0.3in; }
 @media print {
-  body { font-size: 14px; }
-  th, td { padding: 7px 8px; }
+  body { font-size: 13px; }
+  th, td { padding: 6px 7px; }
+  /* The List badge column is the least informative in print; drop it so the
+     implied-value column is never cut off at the page edge. */
+  th:last-child, td:last-child { display: none; }
 }
 * { box-sizing: border-box; }
 body {
